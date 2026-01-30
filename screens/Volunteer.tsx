@@ -1,11 +1,12 @@
 
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import PageHeader from '../components/PageHeader';
+import LoadingSpinner from '../components/LoadingSpinner';
+import type { VolunteerRole } from '../types';
 
 const Volunteer: React.FC = () => {
-  const navigate = useNavigate();
-  const [opportunities, setOpportunities] = useState<any[]>([]);
+  const [opportunities, setOpportunities] = useState<VolunteerRole[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -50,12 +51,7 @@ const Volunteer: React.FC = () => {
 
   return (
     <div className="flex-1 pb-24 bg-background-light dark:bg-background-dark">
-      <header className="flex items-center p-4 border-b border-gray-100 dark:border-zinc-800 sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-10">
-        <button onClick={() => navigate(-1)} className="p-2 mr-2">
-          <span className="material-symbols-outlined text-[#1c140d] dark:text-white">arrow_back_ios_new</span>
-        </button>
-        <h2 className="text-lg font-bold text-[#1c140d] dark:text-white">Volunteer Opportunities</h2>
-      </header>
+      <PageHeader title="Volunteer Opportunities" />
 
       <div className="p-6">
         <div className="bg-primary/10 rounded-2xl p-6 mb-8 text-center border border-primary/20">
@@ -67,9 +63,7 @@ const Volunteer: React.FC = () => {
         <h4 className="font-bold text-[#1c140d] dark:text-white mb-4">Open Roles</h4>
 
         {loading ? (
-          <div className="flex justify-center p-8 text-primary">
-            <span className="material-symbols-outlined animate-spin text-4xl">sync</span>
-          </div>
+          <LoadingSpinner />
         ) : (
           <div className="space-y-4">
             {opportunities.map((role) => (

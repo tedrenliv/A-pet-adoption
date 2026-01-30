@@ -1,8 +1,9 @@
 
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { GoogleGenAI } from "@google/genai";
 import { supabase } from '../lib/supabase';
+import { getGenAIClient } from '../lib/genai';
+import ToggleSwitch from '../components/ToggleSwitch';
 
 const AdoptionForm: React.FC = () => {
   const navigate = useNavigate();
@@ -25,8 +26,7 @@ const AdoptionForm: React.FC = () => {
     setError(null);
 
     try {
-      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || import.meta.env.GEMINI_API_KEY;
-      const ai = new GoogleGenAI({ apiKey });
+      const ai = getGenAIClient();
       const response = await ai.models.generateContent({
         model: "gemini-3-flash-preview",
         contents: `I am applying to adopt a pet. Here is my current experience description: "${experience}". 
@@ -258,18 +258,11 @@ const AdoptionForm: React.FC = () => {
                     <span className="text-xs text-gray-500 dark:text-gray-400">Do you already have pets?</span>
                   </div>
                 </div>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input
-                    className="sr-only peer"
-                    type="checkbox"
-                    checked={currentPets}
-                    onChange={() => setCurrentPets(!currentPets)}
-                    role="switch"
-                    aria-checked={currentPets}
-                    aria-labelledby="current-pets-label"
-                  />
-                  <div className="w-12 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-zinc-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
-                </label>
+                <ToggleSwitch
+                  checked={currentPets}
+                  onChange={() => setCurrentPets(!currentPets)}
+                  ariaLabelledBy="current-pets-label"
+                />
               </div>
             </div>
           )}

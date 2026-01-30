@@ -18,12 +18,6 @@ const BottomNav: React.FC = () => {
     <nav className="fixed bottom-0 w-full max-w-[480px] h-20 bg-white/90 dark:bg-[#32251a]/90 backdrop-blur-lg border-t border-[#f4ede7] dark:border-[#3d2f23] flex items-center justify-around px-2 z-20">
       {navItems.map((item) => {
         const isActive = location.pathname === item.path;
-        if (item.label === 'My Pets') {
-             // We'll place My Pets at index 2 (center) as the main action button in some variations,
-             // but here we follow the prompt's layout which varies. 
-             // Let's stick to the prompt's discovery home FAB style for the center if needed.
-        }
-        
         return (
           <button
             key={item.label}

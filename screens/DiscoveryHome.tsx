@@ -2,11 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import LoadingSpinner from '../components/LoadingSpinner';
+import type { Pet } from '../types';
 
 const DiscoveryHome: React.FC = () => {
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
-  const [arrivals, setArrivals] = useState<any[]>([]);
+  const [arrivals, setArrivals] = useState<Pet[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -80,9 +82,7 @@ const DiscoveryHome: React.FC = () => {
       </div>
 
       {loading ? (
-        <div className="flex justify-center p-8 text-primary">
-          <span className="material-symbols-outlined animate-spin text-4xl">sync</span>
-        </div>
+        <LoadingSpinner />
       ) : (
         <div className="grid grid-cols-2 gap-4 p-4">
           {arrivals.map((pet) => (

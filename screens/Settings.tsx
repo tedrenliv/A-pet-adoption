@@ -1,9 +1,9 @@
 
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import PageHeader from '../components/PageHeader';
+import ToggleSwitch from '../components/ToggleSwitch';
 
 const Settings: React.FC = () => {
-  const navigate = useNavigate();
   const [notifications, setNotifications] = useState(true);
   const [darkMode, setDarkMode] = useState(() => {
     return document.documentElement.classList.contains('dark');
@@ -19,12 +19,7 @@ const Settings: React.FC = () => {
 
   return (
     <div className="flex-1 pb-24 bg-background-light dark:bg-background-dark">
-      <header className="flex items-center p-4 border-b border-gray-100 dark:border-zinc-800 sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-10">
-        <button onClick={() => navigate(-1)} className="p-2 mr-2">
-          <span className="material-symbols-outlined text-[#1c140d] dark:text-white">arrow_back_ios_new</span>
-        </button>
-        <h2 className="text-lg font-bold text-[#1c140d] dark:text-white">Settings</h2>
-      </header>
+      <PageHeader title="Settings" />
 
       <div className="p-4 space-y-6">
         <section>
@@ -35,20 +30,14 @@ const Settings: React.FC = () => {
                 <span className="material-symbols-outlined text-primary">dark_mode</span>
                 <span className="text-[#1c140d] dark:text-white font-medium">Dark Mode</span>
               </div>
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" checked={darkMode} onChange={() => setDarkMode(!darkMode)} className="sr-only peer" />
-                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-zinc-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
-              </label>
+              <ToggleSwitch checked={darkMode} onChange={() => setDarkMode(!darkMode)} ariaLabel="Toggle dark mode" />
             </div>
             <div className="flex items-center justify-between p-4">
               <div className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-primary">notifications_active</span>
                 <span className="text-[#1c140d] dark:text-white font-medium">Notifications</span>
               </div>
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" checked={notifications} onChange={() => setNotifications(!notifications)} className="sr-only peer" />
-                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-zinc-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
-              </label>
+              <ToggleSwitch checked={notifications} onChange={() => setNotifications(!notifications)} ariaLabel="Toggle notifications" />
             </div>
           </div>
         </section>

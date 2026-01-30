@@ -2,12 +2,14 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import LoadingSpinner from '../components/LoadingSpinner';
+import type { Pet } from '../types';
 
 const AdoptList: React.FC = () => {
   const navigate = useNavigate();
   const [filter, setFilter] = useState('Nearby');
   const [showMap, setShowMap] = useState(false);
-  const [dogs, setDogs] = useState<any[]>([]);
+  const [dogs, setDogs] = useState<Pet[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -68,9 +70,7 @@ const AdoptList: React.FC = () => {
 
       <main className="flex flex-col px-4 py-4 gap-4">
         {loading ? (
-          <div className="flex justify-center p-8 text-primary">
-            <span className="material-symbols-outlined animate-spin text-4xl">sync</span>
-          </div>
+          <LoadingSpinner />
         ) : showMap ? (
           <div className="h-[400px] w-full bg-gray-200 dark:bg-zinc-800 rounded-2xl flex flex-col items-center justify-center text-center p-6 animate-in fade-in duration-300">
             <span className="material-symbols-outlined text-primary text-6xl mb-4">map</span>
